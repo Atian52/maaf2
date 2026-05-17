@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Khusus Buat Kamu</title>
+    <style>
+        :root {
+            --pink-bg: #ffe5ec;
+            --pink-card: #ffffff;
+            --accent: #ff4d6d;
+            --text: #590d22;
+            --grass: #95d5b2; 
+            --path: #e5e5e5;
+            --city: #4a4e69; 
+            --window: #fdf0d5; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND TAMAN & GEDUNG (TETAP SAMA) --- */
+        .taman-bg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 18vh; 
+            background: var(--grass);
+            z-index: 1;
+            border-top: 5px solid #74c69d;
+        }
+
+        .city-skyline {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            pointer-events: none;
+            background: 
+                linear-gradient(90deg, var(--city) 100%, transparent 0) 5% 100% / 50px 140px,
+                radial-gradient(circle, var(--window) 20%, transparent 20%) 5.5% 40% / 40px 30px,
+                linear-gradient(90deg, #5e548e 100%, transparent 0) 20% 100% / 60px 180px,
+                radial-gradient(circle, var(--window) 20%, transparent 20%) 20.5% 30% / 50px 40px,
+                linear-gradient(90deg, var(--city) 100%, transparent 0) 45% 100% / 40px 120px,
+                radial-gradient(circle, var(--window) 20%, transparent 20%) 45.5% 55% / 30px 25px,
+                linear-gradient(90deg, #5e548e 100%, transparent 0) 70% 100% / 55px 200px,
+                radial-gradient(circle, var(--window) 20%, transparent 20%) 70.5% 25% / 45px 50px,
+                linear-gradient(90deg, var(--city) 100%, transparent 0) 90% 100% / 45px 150px;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+        }
+
+        .jalan-setapak {
+            position: absolute;
+            bottom: 15vh; 
+            width: 100%;
+            height: 50px;
+            background: var(--path);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- GIF BERJALAN KE KIRI --- */
+        .gif-wrapper {
+            position: absolute;
+            bottom: 22vh; 
+            width: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .walking-gif {
+            width: 120px; 
+            position: absolute;
+            left: 100%; 
+            
+            animation: jalanKeKiri 15s linear infinite;
+        }
+
+        @keyframes jalanKeKiri {
+            0% { left: 100%; }
+            100% { left: -200px; }
+        }
+
+        /* --- CONTAINER KECIL (TETAP SAMA) --- */
+        .container {
+            background: var(--pink-card);
+            padding: 20px; 
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            width: 80%;
+            max-width: 320px; 
+            border: 3px solid #fff;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 40px;
+        }
+
+        .love-gif {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .container { padding: 30px; max-width: 350px; margin-bottom: 80px; }
+            .walking-gif { width: 140px; }
+            .love-gif { width: 130px; }
+            h1 { font-size: 22px; }
+            p { font-size: 15px; }
+        }
+
+        h1 { color: var(--text); font-size: 20px; margin-bottom: 8px; }
+        p { color: #800f2f; line-height: 1.5; font-size: 14px; }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 45px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+
+        #btn-ya { background-color: #ff4d6d; color: white; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
+        #btn-ya:hover { transform: scale(1.1); background-color: #ff758f; }
+        #btn-tidak { background-color: #a9d6fc; color: #666; position: relative; }
+
+        .decoration { position: absolute; font-size: 20px; opacity: 0.5; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <audio id="lagu" loop autoplay>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="taman-bg">
+        <div class="city-skyline"></div>
+        <div class="jalan-setapak"></div>
+        <div style="position: absolute; bottom: 80%; left: 10%; font-size: 30px;">🌳</div>
+        <div style="position: absolute; bottom: 80%; right: 15%; font-size: 35px;">🌳</div>
+    </div>
+
+    <div class="gif-wrapper">
+        <img src="tkthao219-bubududu.gif" class="walking-gif">
+    </div>
+
+    <div class="decoration" style="top: 10%; left: 10%;">✨</div>
+    <div class="decoration" style="bottom: 15%; right: 15%;">🌸</div>
+    <div class="decoration" style="top: 20%; right: 20%;">🎀</div>
+
+    <div class="container">
+        <img src="love-bear.gif" class="love-gif" alt="Love Heart">
+        
+        <h1>Maafin Aku Ya?</h1>
+        <p id="pesan">Aku tau aku salah... <br> maaf ya udah bohongin kamu, aku usahain gaakan di ulangin lagi yaa. <br> <strong>I'm really sorry!</strong></p>
+        
+        <div class="buttons">
+            <button id="btn-ya" onclick="tampilkanPesan()">Mau!</button>
+            <button id="btn-tidak" onmouseover="lariLu()" onclick="lariLu()">Enggak</button>
+        </div>
+    </div>
+
+    <script>
+        // Interaksi pertama untuk mulai musik (kebijakan browser)
+        window.addEventListener('click', () => {
+            document.getElementById('lagu').play();
+        }, { once: true });
+
+        let counter = 0; 
+        const limit = 7; 
+
+        function lariLu() {
+            const btnTidak = document.getElementById('btn-tidak');
+            counter++;
+            if (counter < limit) {
+                const maxX = window.innerWidth - btnTidak.offsetWidth - 20;
+                const maxY = window.innerHeight - btnTidak.offsetHeight - 20;
+                const x = Math.random() * maxX;
+                const y = Math.random() * maxY;
+                btnTidak.style.position = 'fixed'; 
+                btnTidak.style.left = x + 'px';
+                btnTidak.style.top = y + 'px';
+                btnTidak.style.zIndex = "999";
+                const teksLucu = ["Yakin?", "Eits!", "Gak bisa :P", "Masa?", "Kejar!", "Dikit lagi"];
+                btnTidak.innerText = teksLucu[counter % teksLucu.length];
+            } else {
+                btnTidak.style.opacity = '0';
+                btnTidak.style.transition = '0.5s';
+                setTimeout(() => { btnTidak.style.display = 'none'; }, 500);
+                document.getElementById('pesan').innerHTML += "<br><br><i>Yah, tombolnya nyerah kabur... 😊</i>";
+            }
+        }
+
+        function tampilkanPesan() {
+            const container = document.querySelector('.container');
+            container.style.transition = '0.5s';
+            container.innerHTML = `
+                <img src="yay.gif" class="love-gif">
+                <h1>Yeay! Makasih Bungaa!</h1>
+                <p>Makasih ya udah mau sabar ngejar tombolnya (dan maafin aku).
+                <p>Status Pertemanan: <br> <b style="color: #2b9348;">[ SUCCESS : NO ERRORS FOUND]</b></p>
+                <p>❤️ ❤️ ❤️</p>
+            `;
+            document.body.style.backgroundColor = "#ffccd5";
+        }
+
+        // --- LOGIKA AGAR MUSIK BERHENTI SAAT PINDAH TAB ---
+        document.addEventListener("visibilitychange", function() {
+            const lagu = document.getElementById('lagu');
+            if (document.hidden) {
+        lagu.pause();
+    } else {
+        lagu.play().catch(error => {
+            console.log("Menunggu interaksi user untuk lanjut putar musik.");
+        });
+    }
+});
+
+
+    </script>
+</body>
+</html>
